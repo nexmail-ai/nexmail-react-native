@@ -53,11 +53,11 @@
     }
   },
   "devDependencies": {
-    "@types/node": "^24.0.0",
+    "@types/node": "^26.6.11",
     "@types/react": "^19.2.0",
-    "react": "19.3.0",
+    "react": "19.3.1",
     "react-native": "0.89.0",
-    "typescript": "^6.0.3"
+    "typescript": "^7.0.2"
   },
   "codegenConfig": {
     "name": "NexmailPushSpec",
