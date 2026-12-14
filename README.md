@@ -4,8 +4,7 @@ App push through nexmail, for React Native and Expo. React Native 0.81 and later
 with the New Architecture, Expo SDK 54 and later, iOS 15.1 and later, Android 7
 and later.
 
-Not released yet: the package is not published, and push is not open to every
-nexmail account.
+Early release: push is not open to every nexmail account yet.
 
 ## Set up
 
