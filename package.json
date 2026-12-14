@@ -1,0 +1,78 @@
+{
+  "name": "@nexmail/react-native-push",
+  "version": "0.1.0",
+  "description": "App push through nexmail, for React Native and Expo",
+  "license": "MIT",
+  "author": "NexMail, Inc.",
+  "homepage": "https://nexmail.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nexmail-ai/nexmail-react-native.git"
+  },
+  "keywords": [
+    "react-native",
+    "expo",
+    "push",
+    "notifications",
+    "nexmail"
+  ],
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./app.plugin.js": "./app.plugin.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "src",
+    "ios",
+    "android/build.gradle",
+    "android/src",
+    "app.plugin.js",
+    "NexmailReactNative.podspec",
+    "Package.swift",
+    "SECURITY.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "rm -rf lib && tsc",
+    "test": "node --test test/*.test.ts",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "expo": ">=54",
+    "react-native": ">=0.81"
+  },
+  "peerDependenciesMeta": {
+    "expo": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "react": "19.3.0",
+    "react-native": "0.89.0",
+    "typescript": "^6.0.3"
+  },
+  "codegenConfig": {
+    "name": "NexmailPushSpec",
+    "type": "modules",
+    "jsSrcsDir": "src",
+    "android": {
+      "javaPackageName": "ai.nexmail.reactnative"
+    },
+    "ios": {
+      "modulesProvider": {
+        "NexmailPush": "NexmailPushModule"
+      }
+    }
+  },
+  "swiftpmConfig": {
+    "name": "NexmailReactNative"
+  }
+}

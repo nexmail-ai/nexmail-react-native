@@ -1,0 +1,39 @@
+buildscript {
+    ext.setting = { name, fallback ->
+        rootProject.ext.has(name) ? rootProject.ext.get(name) : fallback
+    }
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath "com.android.tools.build:gradle:8.11.1"
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:${setting('kotlinVersion', '2.1.20')}"
+    }
+}
+
+apply plugin: "com.android.library"
+apply plugin: "org.jetbrains.kotlin.android"
+apply plugin: "com.facebook.react"
+
+android {
+    namespace "ai.nexmail.reactnative"
+    compileSdk setting("compileSdkVersion", 36)
+    defaultConfig { minSdkVersion setting("minSdkVersion", 24) }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+kotlin { compilerOptions { jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17 } }
+
+repositories {
+    google()
+    mavenCentral()
+}
+
+dependencies {
+    implementation "com.facebook.react:react-android"
+    implementation "ai.nexmail:push:0.1.0"
+}
